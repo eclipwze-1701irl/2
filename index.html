@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Princess Harshii ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff6a88,#ff99ac);
+    overflow:hidden;
+    color:white;
+}
+
+/* CARD */
+.card{
+    width:95%;
+    max-width:420px;
+    padding:25px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+/* slides */
+.slide{display:none;width:100%;}
+.active{display:block;animation:fade 0.6s ease;}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+
+.name{
+    font-size:22px;
+    font-weight:700;
+    animation:glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow{
+    from{opacity:0.7;}
+    to{opacity:1;text-shadow:0 0 10px white;}
+}
+
+p{font-size:14px;line-height:1.6;margin-top:10px;}
+
+img{max-width:100%;height:auto;}
+
+.main-img{
+    width:130px;height:130px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid white;
+    margin:15px auto;
+}
+
+/* slideshow */
+#slideImg{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-top:10px;
+}
+
+/* button */
+button{
+    margin:8px;
+    padding:10px 16px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:#ff4b6e;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* timer */
+.timer{
+    font-size:18px;
+    margin-top:10px;
+    font-weight:600;
+}
+
+/* hearts */
+.heart{
+    position:absolute;
+    bottom:-10px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* fireworks */
+.fire{
+    position:absolute;
+    font-size:22px;
+    animation:boom 1s ease forwards;
+}
+@keyframes boom{
+    to{transform:translateY(-90px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC (no autoplay) -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<!-- Intro -->
+<div class="slide active">
+    <div class="name">My Princess Harshii❤️</div>
+    <img src="girl.jpg" class="main-img">
+    <p id="typing"></p>
+    <button onclick="next()">Open 💌</button>
+</div>
+
+<!-- Meaning -->
+<div class="slide">
+    <h3>What You Are To Me ✨</h3>
+    <p>You are my peace, my happiness and my safest place.</p>
+    <button onclick="next()">Next ❤️</button>
+</div>
+
+<!-- Timer -->
+<div class="slide">
+    <h3>Our Time Together ⏳</h3>
+    <div class="timer" id="loveTime"></div>
+    <button onclick="next()">Next 💖</button>
+</div>
+
+<!-- Memories -->
+<div class="slide">
+    <h3>Memories 🥰</h3>
+    <img id="slideImg" src="g1.jpg">
+    <p>My favourite moments are always with you.</p>
+    <button onclick="next()">Next ❤️</button>
+</div>
+
+<!-- Quiz -->
+<div class="slide">
+    <h3>Love Quiz 😘</h3>
+    <p id="q"></p>
+    <div id="options"></div>
+    <p id="quizResult" style="margin-top:8px;font-weight:bold;"></p>
+    <button onclick="next()">Next ❤️</button>
+</div>
+
+<!-- Proposal -->
+<div class="slide">
+    <h2>Stay With Me Forever 💍</h2>
+    <button onclick="yes()">Yes ❤️</button>
+</div>
+
+<!-- Final -->
+<div class="slide">
+    <h1>I Love You 🥹❤️</h1>
+    <p onclick="secret()" style="cursor:pointer;">Tap ❤️</p>
+</div>
+
+</div>
+
+<script>
+let slides=document.querySelectorAll(".slide");
+let index=0;
+
+/* NEXT + START MUSIC */
+function next(){
+    let music=document.getElementById("bgMusic");
+    if(music.paused){
+        music.play().catch(()=>{});
+    }
+
+    slides[index].classList.remove("active");
+    index++;
+    slides[index].classList.add("active");
+}
+
+function yes(){next();fireworks();}
+
+/* typing */
+let text="I made this for you because you are my whole world ❤️";
+let i=0;
+function type(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML+=text.charAt(i);
+        i++; setTimeout(type,35);
+    }
+}
+type();
+
+/* timer */
+let loveStart=new Date("2024-03-04 00:00:00");
+function updateLoveTime(){
+    let now=new Date();
+    let diff=now-loveStart;
+    let d=Math.floor(diff/(1000*60*60*24));
+    let h=Math.floor((diff/(1000*60*60))%24);
+    let m=Math.floor((diff/(1000*60))%60);
+    document.getElementById("loveTime").innerHTML=
+    d+" Days "+h+" Hours "+m+" Minutes ❤️";
+}
+setInterval(updateLoveTime,1000);updateLoveTime();
+
+/* slideshow */
+let memories=["g1.jpg","g2.jpg","g3.jpg"];
+let mi=0;
+setInterval(()=>{
+    let img=document.getElementById("slideImg");
+    if(!img) return;
+    mi=(mi+1)%memories.length;
+    img.src=memories[mi];
+},2000);
+
+/* quiz */
+let quiz=[
+{q:"Who loves more? ❤️",options:["Me","You","Both"],correct:2},
+{q:"Who is my forever? 💍",options:["You","Other"],correct:0}
+];
+let qi=0;
+function loadQuiz(){
+    let qu=quiz[qi];
+    document.getElementById("q").innerText=qu.q;
+    let opt=document.getElementById("options");
+    opt.innerHTML="";
+    qu.options.forEach((o,ind)=>{
+        let b=document.createElement("button");
+        b.innerText=o;
+        b.onclick=()=>checkAns(ind);
+        opt.appendChild(b);
+    });
+}
+function checkAns(i){
+    if(i===quiz[qi].correct)
+        document.getElementById("quizResult").innerText="Correct ❤️";
+    else
+        document.getElementById("quizResult").innerText="Wrong but cute 😘";
+    qi=(qi+1)%quiz.length;
+    setTimeout(loadQuiz,1000);
+}
+setTimeout(loadQuiz,500);
+
+/* hearts */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"%";
+    h.innerText="❤️";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},500);
+
+/* fireworks */
+function fireworks(){
+    for(let i=0;i<25;i++){
+        let f=document.createElement("div");
+        f.className="fire";
+        f.style.left=Math.random()*100+"%";
+        f.style.top="55%";
+        f.innerText="✨";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+
+/* secret */
+function secret(){
+    alert("Forever with you will still feel short ❤️");
+}
+</script>
+
+</body>
+</html>
